@@ -557,6 +557,88 @@
         .book-sky .b-cloud,.book-burst{animation:none}
         .book-burst{display:none}
       }
+
+      /* ---------- Expert-designer magic layer: bright stars & glimmers ----------
+         Additive only (2026-12-20): twinkling stars, sparkling glimmers,
+         shooting stars, aurora bokeh, shimmering gold/rose accents.
+         Every overlay is pointer-events:none, so photos, buttons, uploads,
+         the storybook and the slideshow work exactly as before. Stars
+         twinkle naturally on their own — no touch needed. */
+      #magicAurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+      #magicAurora .orb{position:absolute;border-radius:50%;filter:blur(46px);opacity:.5;will-change:transform,opacity;animation:auroraDrift 22s ease-in-out infinite alternate}
+      #magicAurora .orb.o1{width:52vmax;height:52vmax;left:-18vmax;top:-22vmax;background:radial-gradient(circle at 35% 35%,rgba(255,183,213,.95),rgba(255,126,179,.35) 55%,transparent 72%)}
+      #magicAurora .orb.o2{width:46vmax;height:46vmax;right:-16vmax;top:6vh;background:radial-gradient(circle at 60% 40%,rgba(147,213,255,.95),rgba(74,168,255,.32) 55%,transparent 72%);animation-duration:27s;animation-delay:-8s}
+      #magicAurora .orb.o3{width:42vmax;height:42vmax;left:22vw;bottom:-24vmax;background:radial-gradient(circle at 50% 45%,rgba(255,224,138,.95),rgba(255,183,3,.30) 55%,transparent 72%);animation-duration:31s;animation-delay:-15s}
+      #magicAurora .orb.o4{width:34vmax;height:34vmax;right:14vw;bottom:-14vmax;background:radial-gradient(circle at 50% 50%,rgba(196,181,253,.9),rgba(160,107,255,.28) 55%,transparent 72%);animation-duration:25s;animation-delay:-4s}
+      @keyframes auroraDrift{0%{transform:translate3d(0,0,0) scale(1);opacity:.38}50%{opacity:.58}100%{transform:translate3d(4vmax,3vmax,0) scale(1.14);opacity:.46}}
+      #magicSky{position:fixed;inset:0;z-index:55;overflow:hidden;pointer-events:none}
+      body.magic-paused #magicSky *,body.magic-paused #magicAurora .orb{animation-play-state:paused !important}
+      #magicSky .m-star{position:absolute;line-height:1;will-change:transform,opacity;animation:magicTwinkle var(--tw,2.6s) ease-in-out var(--td,0s) infinite}
+      @keyframes magicTwinkle{0%,100%{opacity:.28;transform:scale(.72) rotate(0deg)}45%{opacity:1;transform:scale(1.28) rotate(22deg)}70%{opacity:.65;transform:scale(.95) rotate(10deg)}}
+      #magicSky .m-glimmer{position:absolute;border-radius:50%;will-change:transform,opacity;animation:glimmerDrift var(--gd,11s) linear var(--gdl,0s) infinite}
+      @keyframes glimmerDrift{0%{opacity:0;transform:translate3d(0,4vh,0) scale(.6)}18%{opacity:.95}55%{opacity:.55}82%{opacity:.9}100%{opacity:0;transform:translate3d(var(--gx,3vw),-16vh,0) scale(1.15)}}
+      #magicSky .m-petal{position:absolute;line-height:1;opacity:.5;will-change:transform,opacity;animation:petalFloat var(--pd,16s) ease-in-out var(--pdl,0s) infinite}
+      @keyframes petalFloat{0%,100%{transform:translate3d(0,0,0) rotate(-14deg);opacity:.32}50%{transform:translate3d(2.4vw,-4.5vh,0) rotate(16deg);opacity:.62}}
+      #magicSky .shooting-star{position:absolute;width:150px;height:3px;border-radius:999px;opacity:0;transform:rotate(-24deg);background:linear-gradient(90deg,#fff,rgba(255,224,138,.95) 22%,rgba(255,126,179,.45) 58%,transparent);filter:drop-shadow(0 0 9px rgba(255,209,102,.95));animation:shootAcross 1.35s cubic-bezier(.22,.61,.36,1) forwards}
+      #magicSky .shooting-star::before{content:"✦";position:absolute;left:-7px;top:50%;transform:translateY(-54%);font-size:1.15rem;color:#fff;text-shadow:0 0 12px #ffd166,0 0 4px #fff}
+      @keyframes shootAcross{0%{opacity:0;transform:translate3d(0,0,0) rotate(-24deg) scaleX(.35)}14%{opacity:1}100%{opacity:0;transform:translate3d(-46vw,20vh,0) rotate(-24deg) scaleX(1)}}
+      #magicSky .sparkle-burst{position:absolute;line-height:1;opacity:0;will-change:transform,opacity;animation:burstPop 1.5s ease-out forwards}
+      @keyframes burstPop{0%{opacity:0;transform:scale(.3) rotate(0deg)}28%{opacity:1;transform:scale(1.45) rotate(28deg)}62%{opacity:.85;transform:scale(1) rotate(48deg)}100%{opacity:0;transform:scale(.55) rotate(72deg) translateY(-16px)}}
+      /* Shimmering gold/rose title + headings (still fully readable) */
+      h1{background:linear-gradient(100deg,#8a2440 0%,#cf3f5c 24%,#e8a93d 48%,#ff7eb3 68%,#7b4bb7 88%,#8a2440 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#cf3f5c;animation:titleShimmer 9s linear infinite;filter:drop-shadow(0 2px 10px rgba(255,183,3,.28))}
+      @keyframes titleShimmer{to{background-position:220% center}}
+      h2{text-shadow:0 0 16px rgba(255,190,0,.20)}
+      .hero{border:1px solid rgba(255,255,255,.65);box-shadow:0 22px 52px rgba(160,80,120,.20),0 0 0 4px rgba(255,255,255,.35),0 0 42px rgba(255,183,213,.45)}
+      .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 240px at 12% 0%,rgba(255,224,138,.55),transparent 65%),radial-gradient(460px 260px at 96% 12%,rgba(255,158,207,.5),transparent 65%),radial-gradient(420px 240px at 72% 108%,rgba(147,213,255,.45),transparent 65%)}
+      .hero-copy,.hero-photo{position:relative;z-index:1}
+      .hero-photo{box-shadow:0 18px 40px rgba(90,50,20,.22),0 0 0 4px rgba(255,255,255,.8),0 0 34px rgba(255,183,3,.42)}
+      .hero-title{background:linear-gradient(100deg,var(--ink) 20%,#cf3f5c 55%,#e8a93d 82%,var(--ink) 105%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--ink);animation:titleShimmer 11s linear infinite}
+      .mark{background:linear-gradient(145deg,#ff7eb3,#cf3f5c 48%,#e8a93d);box-shadow:0 12px 28px rgba(207,63,92,.35),0 0 26px rgba(255,183,3,.45);animation:markGlow 4.5s ease-in-out infinite}
+      @keyframes markGlow{0%,100%{box-shadow:0 12px 28px rgba(207,63,92,.32),0 0 16px rgba(255,183,3,.35)}50%{box-shadow:0 14px 32px rgba(207,63,92,.42),0 0 34px rgba(255,183,3,.65)}}
+      /* Buttons: soft glow + a slow light sweep */
+      .btn{position:relative;overflow:hidden;box-shadow:0 8px 22px rgba(207,63,92,.26)}
+      .btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:46%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:btnSweep 4.8s ease-in-out infinite}
+      @keyframes btnSweep{0%,58%{left:-70%}86%,100%{left:125%}}
+      .btn.secondary{box-shadow:0 6px 18px rgba(90,50,20,.10)}
+      /* Photo cards: glowing lift + shine that crosses the photo on hover */
+      .card{position:relative}
+      .card::after{content:"✦";position:absolute;top:8px;left:12px;z-index:3;pointer-events:none;color:#ffe9a8;font-size:1rem;opacity:0;text-shadow:0 0 10px rgba(255,183,3,1),0 0 3px #fff;transition:opacity .3s ease,transform .3s ease}
+      .card:hover,.card:focus-visible{box-shadow:0 20px 42px rgba(160,80,120,.22),0 0 0 2px rgba(255,209,102,.55),0 0 30px rgba(255,183,213,.5)}
+      .card:hover::after,.card:focus-visible::after{opacity:1;transform:scale(1.35) rotate(24deg)}
+      .card figure::after{content:"";position:absolute;top:0;bottom:0;left:-80%;width:52%;z-index:1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-16deg);transition:left .75s ease}
+      .card:hover figure::after,.card:focus-visible figure::after{left:128%}
+      .album,.month-row,.stat{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+      .album:hover,.month-row:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(160,80,120,.16),0 0 22px rgba(255,209,102,.35)}
+      .stat{box-shadow:0 6px 18px rgba(90,50,20,.08)}
+      .storybook{box-shadow:0 24px 54px rgba(120,80,160,.22),0 0 44px rgba(255,183,213,.45)}
+      .book-cover::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1.6px,transparent 2.4px),radial-gradient(circle,rgba(255,233,168,.95) 0 1.3px,transparent 2.1px),radial-gradient(circle,rgba(255,255,255,.8) 0 1px,transparent 1.8px);background-size:92px 92px,64px 64px,47px 47px;background-position:8px 14px,34px 40px,18px 6px;opacity:.75;animation:coverGlitter 3.6s ease-in-out infinite}
+      @keyframes coverGlitter{0%,100%{opacity:.45}50%{opacity:.95}}
+      .book-cover h3,.book-cover p,.book-cover .open-hint,.book-cover img,.book-cover .cover-rainbow{z-index:1}
+      .wall{box-shadow:0 22px 48px rgba(160,120,40,.18),0 0 38px rgba(255,224,138,.4)}
+      .pin{transition:transform .3s ease,box-shadow .3s ease}
+      .pin:hover{box-shadow:0 14px 28px rgba(90,50,20,.2),0 0 24px rgba(255,209,102,.45)}
+      .rainbow-stripe{background:linear-gradient(90deg,#ff5c5c,#ffb703,#ffe14d,#3ecf6e,#2fa8ff,#a06bff,#ff5c5c);background-size:220% auto;animation:titleShimmer 10s linear infinite;box-shadow:0 2px 14px rgba(255,183,3,.45)}
+      @media (prefers-color-scheme: dark){
+        body{background:linear-gradient(180deg,#0d1530 0%,#1b1e3d 34%,#2c1e33 68%,#241a20 100%);background-attachment:fixed}
+        #magicAurora .orb{opacity:.62}
+        h1{filter:drop-shadow(0 2px 14px rgba(255,209,102,.4))}
+        .hero{border-color:rgba(255,255,255,.14);box-shadow:0 22px 52px rgba(0,0,0,.45),0 0 46px rgba(160,107,255,.35)}
+        .hero-title{background:linear-gradient(100deg,#f5ede4 20%,#ff9ecf 55%,#ffd166 82%,#f5ede4 105%);background-size:220% auto;-webkit-background-clip:text;background-clip:text}
+        .filters{background:rgba(18,20,42,.92)}
+      }
+      @media (max-width:640px){
+        #magicAurora .orb{filter:blur(34px)}
+        #magicSky .shooting-star{width:104px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        /* Gentle opacity-only twinkle stays (the family asked for twinkling
+           stars); all travelling / sweeping motion stops. */
+        #magicAurora .orb,#magicSky .m-glimmer,#magicSky .m-petal,.btn::after,.rainbow-stripe,h1,.hero-title,.mark,.book-cover::after{animation:none}
+        #magicSky .shooting-star,#magicSky .sparkle-burst{display:none}
+        #magicSky .m-star{animation:magicTwinkleCalm 4.5s ease-in-out var(--td,0s) infinite}
+        .card figure::after{display:none}
+      }
+      @keyframes magicTwinkleCalm{0%,100%{opacity:.45}50%{opacity:1}}
     </style>
   </head>
   <body>
@@ -2493,6 +2575,126 @@
           });
         });
       })();
+
+      /* ---------- Expert-designer magic layer: bright stars & glimmers ----------
+         Pure decoration, added 2026-12-20. Capped particle counts, pauses
+         when the tab is hidden, and every element is pointer-events:none,
+         so uploads, slideshow, storybook, kids-wall, cast and the love
+         song are completely untouched. */
+      (function(){
+        var reduced = false;
+        try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
+        var small = Math.min(window.innerWidth || 1024, window.innerHeight || 768) < 640;
+        var aurora = document.createElement("div");
+        aurora.id = "magicAurora";
+        aurora.setAttribute("aria-hidden", "true");
+        aurora.innerHTML = '<span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span>';
+        document.body.appendChild(aurora);
+        var sky = document.createElement("div");
+        sky.id = "magicSky";
+        sky.setAttribute("aria-hidden", "true");
+        document.body.appendChild(sky);
+        var rnd = function(a, b){ return a + Math.random() * (b - a); };
+        var pick = function(arr){ return arr[Math.floor(Math.random() * arr.length)]; };
+        /* Bright twinkling stars — gold, rose, sky, violet and white,
+           each with its own size, colour and natural twinkle rhythm. */
+        var starChars = ["✦", "★", "✧", "✦", "✶"];
+        var starColors = ["#ffb703", "#ff7eb3", "#4aa8ff", "#a06bff", "#ffffff", "#ffd166", "#ff9ecf"];
+        var starCount = small ? 44 : 78;
+        for (var i = 0; i < starCount; i++){
+          var st = document.createElement("span");
+          var col = pick(starColors);
+          st.className = "m-star";
+          st.textContent = pick(starChars);
+          st.style.left = rnd(0.5, 98.5) + "%";
+          st.style.top = rnd(0.5, 97) + "%";
+          st.style.fontSize = rnd(0.55, 1.55) + "rem";
+          st.style.color = col;
+          st.style.textShadow = "0 0 12px " + col + ",0 0 4px #fff,0 0 22px " + col;
+          st.style.setProperty("--tw", rnd(1.9, 4.6) + "s");
+          st.style.setProperty("--td", (-rnd(0, 4.6)) + "s");
+          sky.appendChild(st);
+        }
+        /* Sparkling glimmers — tiny glowing motes drifting slowly upward. */
+        var glimmerColors = ["rgba(255,209,102,.95)", "rgba(255,158,207,.9)", "rgba(147,213,255,.9)", "rgba(255,255,255,.95)", "rgba(196,181,253,.9)"];
+        var glimmerCount = small ? 22 : 38;
+        for (var g = 0; g < glimmerCount; g++){
+          var gl = document.createElement("span");
+          var gc = pick(glimmerColors);
+          var gs = rnd(3, 7);
+          gl.className = "m-glimmer";
+          gl.style.left = rnd(1, 98) + "%";
+          gl.style.top = rnd(18, 102) + "%";
+          gl.style.width = gs + "px";
+          gl.style.height = gs + "px";
+          gl.style.background = gc;
+          gl.style.boxShadow = "0 0 10px " + gc + ",0 0 20px " + gc;
+          gl.style.setProperty("--gd", rnd(9, 17) + "s");
+          gl.style.setProperty("--gdl", (-rnd(0, 17)) + "s");
+          gl.style.setProperty("--gx", rnd(-4, 4) + "vw");
+          sky.appendChild(gl);
+        }
+        /* A few very soft floating hearts / petals for warmth. */
+        var petalChars = ["♥", "❀", "♥", "✿"];
+        var petalColors = ["#ff7eb3", "#ffb3c9", "#e8a93d", "#c4b5fd"];
+        var petalCount = small ? 6 : 10;
+        for (var pf = 0; pf < petalCount; pf++){
+          var pt = document.createElement("span");
+          pt.className = "m-petal";
+          pt.textContent = pick(petalChars);
+          pt.style.left = rnd(2, 96) + "%";
+          pt.style.top = rnd(8, 92) + "%";
+          pt.style.fontSize = rnd(0.75, 1.25) + "rem";
+          pt.style.color = pick(petalColors);
+          pt.style.textShadow = "0 0 12px rgba(255,158,207,.8)";
+          pt.style.setProperty("--pd", rnd(12, 20) + "s");
+          pt.style.setProperty("--pdl", (-rnd(0, 20)) + "s");
+          sky.appendChild(pt);
+        }
+        if (!reduced){
+          /* Occasional shooting star across the top of the sky. */
+          var shoot = function(){
+            if (!document.hidden){
+              var sh = document.createElement("span");
+              sh.className = "shooting-star";
+              sh.style.left = rnd(52, 96) + "%";
+              sh.style.top = rnd(3, 30) + "%";
+              sky.appendChild(sh);
+              setTimeout(function(){ if (sh.parentNode) sh.parentNode.removeChild(sh); }, 1500);
+            }
+            setTimeout(shoot, rnd(7000, 15000));
+          };
+          setTimeout(shoot, rnd(2500, 6000));
+          /* Gentle sparkle bursts that pop, glimmer and fade. */
+          var burst = function(){
+            if (!document.hidden){
+              var n = 3 + Math.floor(Math.random() * 3);
+              var bx = rnd(6, 92), by = rnd(8, 88);
+              for (var b = 0; b < n; b++){
+                var sp = document.createElement("span");
+                var bc = pick(starColors);
+                sp.className = "sparkle-burst";
+                sp.textContent = pick(starChars);
+                sp.style.left = "calc(" + bx + "% + " + rnd(-34, 34) + "px)";
+                sp.style.top = "calc(" + by + "% + " + rnd(-26, 26) + "px)";
+                sp.style.fontSize = rnd(0.8, 1.5) + "rem";
+                sp.style.color = bc;
+                sp.style.textShadow = "0 0 14px " + bc + ",0 0 4px #fff";
+                sp.style.animationDelay = (b * 0.14) + "s";
+                sky.appendChild(sp);
+                (function(el){ setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 2100); })(sp);
+              }
+            }
+            setTimeout(burst, rnd(3200, 6500));
+          };
+          setTimeout(burst, rnd(1400, 3200));
+        }
+        /* Pause every magic animation while the tab is hidden. */
+        document.addEventListener("visibilitychange", function(){
+          document.body.classList.toggle("magic-paused", !!document.hidden);
+        });
+      })();
+
       renderWall();
     </script>
   </body>
